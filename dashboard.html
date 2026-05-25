@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard ITSZ</title>
+
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+
+           <img src="C:\Users\brand\OneDrive\Pictures\Screenshots\Captura de pantalla 2026-05-16 183215.png">
+
+            <h2>ITSZ</h2>
+
+        </div>
+
+        <ul>
+
+            <li onclick="mostrarInicio()">
+
+                <i class="fa-solid fa-house"></i>
+                Inicio
+
+            </li>
+
+            <li onclick="mostrarMaterias()">
+
+                <i class="fa-solid fa-book"></i>
+                Materias
+
+            </li>
+
+            <li onclick="mostrarBoletas()">
+
+                <i class="fa-solid fa-file"></i>
+                Boletas
+
+            </li>
+
+            <li onclick="mostrarKardex()">
+
+                <i class="fa-solid fa-chart-column"></i>
+                Kardex
+
+            </li>
+
+            <li onclick="mostrarPerfil()">
+
+                <i class="fa-solid fa-user"></i>
+                Perfil
+
+            </li>
+
+            <li id="cerrarSesion">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Cerrar sesión
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="main-content" id="contenidoPrincipal">
+
+    </div>
+
+</div>
+
+<script>
+
+/* OBTENER ALUMNO */
+
+const alumno = JSON.parse(
+
+    localStorage.getItem("alumno")
+
+);
+
+/* SI NO HAY SESIÓN */
+
+if(!alumno){
+
+    window.location.href = "index.html";
+
+}
+
+/* DESCARGAR BOLETA */
+
+function descargarBoleta(){
+
+    window.open(
+
+        "http://localhost:3000/boleta/" + alumno.matricula,
+
+        "_blank"
+
+    );
+
+}
+
+/* INICIO */
+
+function mostrarInicio(){
+
+    document.getElementById("contenidoPrincipal")
+
+    .innerHTML = `
+
+    <div class="topbar">
+
+        <h1>
+            Bienvenido, ${alumno.nombre}
+        </h1>
+
+        <div class="perfil">
+
+            ${alumno.modalidad}
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Matrícula</h3>
+
+            <p>${alumno.matricula}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Semestre</h3>
+
+            <p>${alumno.semestre}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Salón</h3>
+
+            <p>${alumno.salon}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Modalidad</h3>
+
+            <p>${alumno.modalidad}</p>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+/* MATERIAS */
+
+async function mostrarMaterias(){
+
+    try{
+
+        const respuesta = await fetch(
+
+            "http://localhost:3000/calificaciones/" + alumno.matricula
+
+        );
+
+        const materias = await respuesta.json();
+
+        let filas = "";
+
+        materias.forEach((materia)=>{
+
+            filas += `
+
+            <tr>
+
+                <td>${materia.nombre}</td>
+
+                <td>${materia.maestro}</td>
+
+                <td>${materia.parcial1}</td>
+
+                <td>${materia.parcial2}</td>
+
+                <td>${materia.parcial3}</td>
+
+                <td>${materia.final}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.getElementById("contenidoPrincipal")
+
+        .innerHTML = `
+
+        <div class="tabla-container">
+
+            <h2>
+                Materias actuales
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Materia</th>
+                        <th>Profesor</th>
+                        <th>P1</th>
+                        <th>P2</th>
+                        <th>P3</th>
+                        <th>Final</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${filas}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        `;
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+/* BOLETAS */
+
+function mostrarBoletas(){
+
+    document.getElementById("contenidoPrincipal")
+
+    .innerHTML = `
+
+    <div class="tabla-container">
+
+        <h2>
+            Boletas disponibles
+        </h2>
+
+        <button onclick="descargarBoleta()">
+
+            Descargar Boleta PDF
+
+        </button>
+
+    </div>
+
+    `;
+
+}
+
+/* KARDEX */
+
+async function mostrarKardex(){
+
+    try{
+
+        const respuesta = await fetch(
+
+            "http://localhost:3000/kardex/" + alumno.matricula
+
+        );
+
+        const datos = await respuesta.json();
+
+        let filas = "";
+
+        let actividadesFilas = "";
+
+        /* MATERIAS */
+
+        datos.materias.forEach((materia)=>{
+
+            filas += `
+
+            <tr>
+
+                <td>${materia.nombre}</td>
+
+                <td>${materia.creditos}</td>
+
+                <td>${materia.final}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        /* ACTIVIDADES */
+
+        datos.actividades.forEach((actividad)=>{
+
+            actividadesFilas += `
+
+            <tr>
+
+                <td>${actividad.nombre}</td>
+
+                <td>${actividad.tipo}</td>
+
+                <td>
+
+                ${
+
+                    actividad.estado === "Acreditada"
+
+                    ? "✅ Acreditada"
+
+                    :
+
+                    actividad.estado === "En proceso"
+
+                    ? "⏳ En proceso"
+
+                    :
+
+                    "❌ Pendiente"
+
+                }
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+        /* ACREDITADAS */
+
+        const acreditadas =
+
+        datos.actividades.filter(
+
+            a => a.estado === "Acreditada"
+
+        ).length;
+
+        document.getElementById("contenidoPrincipal")
+
+        .innerHTML = `
+
+        <div class="tabla-container">
+
+            <h2>
+                Kardex académico
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Materia</th>
+                        <th>Créditos</th>
+                        <th>Calificación</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${filas}
+
+                </tbody>
+
+            </table>
+
+            <br><br>
+
+            <h2>
+                Actividades Complementarias
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Actividad</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${actividadesFilas}
+
+                </tbody>
+
+            </table>
+
+            <br>
+
+            <h3>
+
+                Actividades completadas:
+                ${acreditadas} / 5
+
+            </h3>
+
+            <h3>
+
+                Faltan:
+                ${5 - acreditadas}
+
+            </h3>
+
+            <br>
+
+            <h3>
+
+                Promedio General:
+                ${datos.promedio.toFixed(2)}
+
+            </h3>
+
+            <h3>
+
+                Créditos Acumulados:
+                ${datos.creditos}
+
+            </h3>
+
+        </div>
+
+        `;
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+/* PERFIL */
+
+function mostrarPerfil(){
+
+    document.getElementById("contenidoPrincipal")
+
+    .innerHTML = `
+
+    <div class="tabla-container">
+
+        <div class="perfil-header">
+
+            <img
+            src="./img/perfil236w0408.jpg"
+            class="foto-perfil">
+
+            <h2>
+                Perfil del alumno
+            </h2>
+
+        </div>
+
+        <table>
+
+            <tbody>
+
+                <tr>
+
+                    <th>Nombre</th>
+
+                    <td>${alumno.nombre}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Correo</th>
+
+                    <td>${alumno.correo}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Matrícula</th>
+
+                    <td>${alumno.matricula}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Semestre</th>
+
+                    <td>${alumno.semestre}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Salón</th>
+
+                    <td>${alumno.salon}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Modalidad</th>
+
+                    <td>${alumno.modalidad}</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    `;
+
+}
+
+/* CERRAR SESIÓN */
+
+document
+
+.getElementById("cerrarSesion")
+
+.addEventListener("click", ()=>{
+
+    localStorage.removeItem("alumno");
+
+    window.location.href = "index.html";
+
+});
+
+/* MOSTRAR INICIO */
+
+mostrarInicio();
+
+</script>
+
+</body>
+</html>

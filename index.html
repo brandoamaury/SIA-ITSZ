@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITSZ Portal Estudiantil</title>
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="left-panel">
+
+        <div class="contenido">
+
+            <img src="C:\Users\brand\OneDrive\Pictures\Screenshots\Captura de pantalla 2026-05-16 183215.png">
+
+            <h1>Portal Estudiantil</h1>
+
+            <p>
+                Instituto Tecnológico Superior de Zongolica
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="right-panel">
+
+        <!-- LOGIN -->
+        <form class="login-box" id="loginForm">
+
+            <h2>Iniciar Sesión</h2>
+
+            <div class="input-group">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                type="text"
+                id="usuario"
+                placeholder="Número de control"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Contraseña"
+                required>
+
+            </div>
+
+            <div class="remember">
+
+                <div>
+                    <input type="checkbox" id="recordar">
+                    <label for="recordar">
+                        Recordar sesión
+                    </label>
+                </div>
+
+                <a href="#" id="mostrarRecuperar">
+                    ¿Olvidaste tu contraseña?
+                </a>
+
+            </div>
+
+            <button type="submit">
+                Entrar
+            </button>
+
+            <div class="crear">
+
+                ¿No tienes cuenta?
+
+                <a href="#" id="mostrarRegistro">
+                    Crear usuario
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- REGISTRO -->
+        <form class="register-box oculto" id="registerForm">
+
+            <h2>Crear Cuenta</h2>
+
+            <div class="input-group">
+                <input
+                type="text"
+                id="nombre"
+                placeholder="Nombre completo"
+                required>
+            </div>
+
+            <div class="input-group">
+                <input
+                type="text"
+                id="matriculaRegistro"
+                placeholder="Matrícula"
+                required>
+            </div>
+
+            <div class="input-group">
+                <input
+                type="email"
+                id="correo"
+                placeholder="Correo institucional"
+                required>
+            </div>
+
+            <div class="input-group">
+                <input
+                type="text"
+                id="semestre"
+                placeholder="Semestre"
+                required>
+            </div>
+
+            <div class="input-group">
+                <input
+                type="text"
+                id="salon"
+                placeholder="Salón"
+                required>
+            </div>
+
+            <div class="input-group">
+
+                <select id="modalidad" required>
+
+                    <option value="">
+                        Selecciona modalidad
+                    </option>
+
+                    <option value="Escolarizado">
+                        Escolarizado
+                    </option>
+
+                    <option value="Mixto">
+                        Mixto
+                    </option>
+
+                    <option value="Virtual">
+                        Virtual
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+                <input
+                type="password"
+                id="passwordRegistro"
+                placeholder="Crear contraseña"
+                required>
+            </div>
+
+            <button type="submit">
+                Crear Cuenta
+            </button>
+
+            <div class="crear">
+
+                <a href="#" id="volverLogin">
+                    Volver al login
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- RECUPERAR -->
+        <form class="recover-box oculto" id="recoverForm">
+
+            <h2>Recuperar Contraseña</h2>
+
+            <p class="texto">
+                Ingresa tu correo institucional
+            </p>
+
+            <div class="input-group">
+
+                <input
+                type="email"
+                placeholder="Correo registrado">
+
+            </div>
+
+            <button type="submit">
+                Enviar recuperación
+            </button>
+
+            <div class="crear">
+
+                <a href="#" id="volverLogin2">
+                    Volver al login
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
